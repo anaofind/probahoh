@@ -7,7 +7,12 @@ function calculateChance() {
     for (let i = 0; i < portals.length ; i++) {
         let rate = parseFloat(portals[i].querySelector('option').value);
         let n = parseInt(portals[i].querySelector('input').value);
-        finalProba += calculateChanceForOne(rate, n);
+        let portal = portals[i].querySelector('option').textContent;
+        finalProba += calculateChanceForOne(portal, rate, n);
+    }
+
+    if (finalProba > 100) {
+        finalProba = 100; // La probabilité ne peut pas dépasser 100%
     }
 
     // Affichage
@@ -19,11 +24,10 @@ function calculateChance() {
     text.innerHTML = `Vous avez <strong>${finalProba.toFixed(2)}%</strong> de chance d'obtenir au moins un 5★.`;
     fill.style.width = `${finalProba}%`;
     fill.style.background = `hsl(${120 * (finalProba / 100)}, 100%, 50%)`; // De bleu à rouge en fonction de la probabilité
-
 }
 
-function calculateChanceForOne(rate, n) {
-    const isDouble = document.getElementById('double-chance').checked;
+function calculateChanceForOne(portal, rate, n) {
+    const isDouble = portal.toLowerCase() === 'bleu' && document.getElementById('double-chance').checked;
 
     if (isNaN(n) || n <= 0) {
         return 0;

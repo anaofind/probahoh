@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur Heroes of History</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="game-frame">
+        <div class="corner-gem top-left"></div>
+        <div class="corner-gem top-right"></div>
+        <div class="corner-gem bottom-left"></div>
+        <div class="corner-gem bottom-right"></div>
+
+        <h1>PROBABILITÉS HÉROS 5★</h1>
+
+        <div class="group">
+            <div class="label">Nombre d'invocations</div>
+            <div class="portal-group">
+                <option value="0.005">Bleue</option>
+                <input type="number" id="count" min="0" value="0">
+            </div>
+            <div class="portal-group">
+                <option value="0.005">Culture Alliée</option>
+                <input type="number" id="count" min="0" value="0">
+            </div>
+            <div class="portal-group">
+                <option value="0.012">Arcanique</option>
+                <input type="number" id="count" min="0" value="0">
+            </div>
+            <div class="portal-group">
+                <option value="0.06">Légendaire</option>
+                <input type="number" id="count" min="0" value="0">
+            </div>
+        </div>
+
+        <div class="group">
+            <div class="label">Evenements</div>
+            <div class="event-group checkbox-group">
+                <input type="checkbox" id="double-chance" class="hidden-check">
+                <label for="double-chance" class="fancy-button">
+                    <span class="glow-dot"></span>
+                    CHANCE x2
+                </label>
+            </div>
+        </div>
+
+        <div class="group">
+            <button class="button-result" onclick="calculateChance()">Calculer les chances</button>
+        </div>
+
+        <div class="label">Resultat</div>
+        <div class="group">
+            <div id="result-container" class="hidden">
+                <div class="gauge">
+                    <div id="gauge-fill"></div>
+                </div>
+                <p id="result-text"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
